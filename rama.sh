@@ -17,7 +17,7 @@ NC='\033[0m' # No Color
 # Configuración
 SOURCE_DIR="/home/edi/PROYECTOS/SAMA_DATA"
 TARGET_DIR="/home/edi/SAMA_DATA_GIT"
-GITHUB_REPO="https://github.com/evalenciEAFIT/SAMA_DATA"
+GITHUB_REPO="https://github.com/evalenciEAFIT/SAMA_DATA.git"
 BRANCH="main"
 
 echo -e "${CYAN}🚀 Iniciando sincronización TOTAL para: ${YELLOW}SAMA DATA${NC}"
@@ -75,14 +75,25 @@ else
     echo -e "${GREEN}✓ Cambios comprometidos localmente.${NC}"
 fi
 
-# 6. Despliegue a GitHub
-echo -e "${BLUE}▶ Subiendo a GitHub...${NC}"
+# 6. Despliegue TOTAL a GitHub
+echo -e "${BLUE}▶ Subiendo todo a GitHub (esto puede tardar por el tamaño)...${NC}"
+# Usamos force para asegurar que el repositorio remoto refleje exactamente el estado local
 if git push origin "$BRANCH" --force; then
     echo -e "${GREEN}╔════════════════════════════════════════════════════════════════╗${NC}"
     echo -e "${GREEN}║  ✓ RESPALDO SAMA DATA COMPLETADO EXITOSAMENTE                 ║${NC}"
     echo -e "${GREEN}╚════════════════════════════════════════════════════════════════╝${NC}"
 else
-    echo -e "${RED}✘ Error al subir a GitHub.${NC}"
-    echo -e "${YELLOW}💡 Verifica que el repositorio remoto exista en evalenciEAFIT.${NC}"
+    echo -e "${RED}╔════════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${RED}║  ✗ ERROR AL SUBIR A GITHUB                                     ║${NC}"
+    echo -e "${RED}╚════════════════════════════════════════════════════════════════╝${NC}"
+    echo -e "${YELLOW}Posibles causas:${NC}"
+    echo -e " 1. El repositorio ${CYAN}${GITHUB_REPO}${NC} no ha sido creado aún."
+    echo -e " 2. No tienes permisos de escritura en la organización evalenciEAFIT."
+    echo -e " 3. Se requiere configuración de Token de Acceso Personal (PAT) o SSH."
+    echo ""
+    echo -e "${BLUE}💡 ACCIÓN SUGERIDA:${NC}"
+    echo -e " Crea el repositorio en: ${CYAN}https://github.com/new${NC}"
+    echo -e " Nombre: ${YELLOW}SAMA_DATA${NC}"
+    echo -e " Propietario: ${YELLOW}evalenciEAFIT${NC}"
     exit 1
 fi
