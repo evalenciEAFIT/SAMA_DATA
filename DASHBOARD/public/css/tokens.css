@@ -1,0 +1,98 @@
+:root {
+  /* =========================================
+     1. TOKENS PRIMITIVOS (Paleta Base)
+     No usar estos directamente en los componentes, usar los semánticos.
+     ========================================= */
+
+  /* Escala de Grises */
+  --global-color-white:      #ffffff;
+  --global-color-gray-50:    #f8fafc;
+  --global-color-gray-100:   #f4f6f8;
+  --global-color-gray-200:   #eef1f4;
+  --global-color-gray-300:   #e2e8f0;
+  --global-color-gray-400:   #cbd5e1;
+  --global-color-gray-500:   #A0AEC0;
+  --global-color-gray-600:   #64748b;
+  --global-color-gray-700:   #4A5568;
+  --global-color-gray-800:   #aaaaaa;
+
+  /* Colores Base */
+  --global-color-blue-900:   #002040;
+  --global-color-blue-200:   #A8D4EA;
+  --global-color-blue-alpha: rgba(168, 212, 234, 0.25);
+  
+  --global-color-red-500:    #E53E3E;
+  --global-color-orange-500: #DD6B20;
+  --global-color-yellow-400: #FFD152;
+  --global-color-yellow-100: #FFF9E6;
+  --global-color-yellow-200: #FDE68A;
+  --global-color-green-500:  #52BE80;
+
+  /* Tipografía Base */
+  --global-font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --global-font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+
+  /* =========================================
+     2. TOKENS SEMÁNTICOS (Aplicación UI SAMA)
+     Estos son los que consumen los componentes (.sama-card, .sama-btn)
+     ========================================= */
+
+  /* Tipografía */
+  --font-sans: var(--global-font-inter);
+  --font-mono: var(--global-font-mono);
+
+  /* Escala tipográfica */
+  --text-hero:    2.375rem;     /* 38px */
+  --text-h1:      1.5rem;       /* 24px */
+  --text-h2:      1.125rem;     /* 18px */
+  --text-h3:      1rem;         /* 16px */
+  --text-h4:      0.9375rem;    /* 15px */
+  --text-lead:    0.875rem;     /* 14px */
+  --text-body-01: 0.84375rem;   /* 13.5px - Descripciones */
+  --text-body-02: 0.8125rem;    /* 13px - Listas y toggles */
+  --text-body-03: 0.75rem;      /* 12px - Metadatos */
+  --text-tiny:    0.6875rem;    /* 11px - Etiquetas muy pequeñas */
+
+  /* Marca SAMA */
+  --color-brand-primary:         var(--global-color-blue-900);
+  --color-brand-secondary:       var(--global-color-blue-200);
+  --color-brand-secondary-alpha: var(--global-color-blue-alpha);
+
+  /* Sistema de Alertas Geoportal */
+  --color-alert-critical: var(--global-color-red-500);
+  --color-alert-danger:   var(--global-color-orange-500);
+  --color-alert-warning:  var(--global-color-yellow-400);
+  --color-alert-safe:     var(--global-color-green-500);
+  --color-alert-neutral:  var(--global-color-gray-500);
+
+  /* Colores de Texto */
+  --color-text-primary:     var(--global-color-blue-900);
+  --color-text-secondary:   var(--global-color-gray-700);
+  --color-text-muted:       var(--global-color-gray-600);
+  --color-text-placeholder: var(--global-color-gray-800);
+  --color-text-inverse:     var(--global-color-white);
+  
+  /* Superficies (Fondos) */
+  --color-surface-page:    var(--global-color-gray-200);  /* Fondo del mapa/body */
+  --color-surface-card:    var(--global-color-white);     /* Fondo de tarjetas */
+  --color-surface-section: var(--global-color-gray-50);   /* Fondo listas y amenazas */
+  --color-surface-toggle:  var(--global-color-gray-100);  /* Fondo pill-toggles */
+  --color-surface-warning: var(--global-color-yellow-100);/* Fondo alertas top */
+
+  /* Bordes */
+  --color-border-subtle:  var(--global-color-gray-50);
+  --color-border-default: var(--global-color-gray-300);
+  --color-border-strong:  var(--global-color-gray-400);
+  --color-border-warning: var(--global-color-yellow-200);
+
+  /* Estructura: Radios */
+  --radius-card:   20px;
+  --radius-button: 20px;
+  --radius-sm:     12px;
+  --radius-pill:   8px;
+
+  /* Estructura: Sombras y Elevación */
+  --shadow-card:     0 8px 30px rgba(0,0,0,0.08); /* Sombra paneles principales */
+  --shadow-hover:    0 2px 8px rgba(0,0,0,0.05);  /* Hover en listas */
+  --shadow-floating: 0 4px 15px rgba(0,0,0,0.1);  /* Tooltips Leaflet */
+}

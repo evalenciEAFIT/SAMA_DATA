@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  sama_repositorio_api:
+    build: 
+      context: ./API
+      dockerfile: Dockerfile
+    container_name: sama_repositorio_api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./API/.env
+    environment:
+      - TZ=America/Bogota
+
+  sama_repositorio_dashboard:
+    build: 
+      context: ./DASHBOARD
+      dockerfile: Dockerfile
+    container_name: sama_repositorio_dashboard
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./DASHBOARD/.env
+    environment:
+      - TZ=America/Bogota
+    depends_on:
+      - sama_repositorio_api
