@@ -52,15 +52,33 @@ fi
 git remote remove origin 2>/dev/null
 git remote add origin "$GITHUB_REPO"
 
-# 4. .gitignore
-echo -e "${BLUE}▶ Actualizando .gitignore...${NC}"
+# 4. .gitignore mejorado
+echo -e "${BLUE}▶ Actualizando .gitignore para proteger credenciales...${NC}"
 cat <<EOF > .gitignore
-node_modules/
+# Logs
 *.log
-__pycache__/
-.venv/
-venv/
+*.out
+
+# Variables de Entorno (¡IMPORTANTE NO SUBIRLAS A GITHUB!)
+.env
+API/.env
+DASHBOARD/.env
+
+# Binarios de Go y ejecutables
+bin/
+API/bin/
+DASHBOARD/bin/
+API/api
+DASHBOARD/dashboard
+
+# Dependencias locales
+vendor/
+
+# Archivos temporales o de sistema
 .DS_Store
+.idea/
+.vscode/
+*.swp
 EOF
 
 # 5. Operaciones de Git
